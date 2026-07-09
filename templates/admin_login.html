@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+    <h1>Admin Login</h1>
+    <form method="POST" class="grid-form">
+        <label>
+            Username
+            <input type="text" name="username" required />
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" required />
+        </label>
+        <button type="submit">Login</button>
+    </form>
+    <p class="muted">Default: admin / admin123</p>
+</section>
+{% endblock %}

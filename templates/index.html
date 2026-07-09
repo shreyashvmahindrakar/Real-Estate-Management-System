@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>Search Flats</h1>
+    <form method="GET" class="grid-form">
+        <label>
+            BHK
+            <select name="bhk">
+                <option value="">Any</option>
+                {% for value in [1,2,3,4] %}
+                <option value="{{ value }}" {% if selected.bhk == value|string %}selected{% endif %}>{{ value }} BHK</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Furnishing
+            <select name="furnishing">
+                <option value="">Any</option>
+                {% for value in ["Furnished", "Semi-Furnished", "Unfurnished"] %}
+                <option value="{{ value }}" {% if selected.furnishing == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Rent Range
+            <select name="rent_range">
+                <option value="">Any</option>
+                {% for label, value in [("₹5k-₹10k", "5000-10000"), ("₹10k-₹15k", "10000-15000"), ("₹15k-₹20k", "15000-20000"), ("₹20k-₹30k", "20000-30000"), ("₹30k+", "30000-1000000")] %}
+                <option value="{{ value }}" {% if selected.rent_range == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Locality
+            <select name="locality">
+                <option value="">Any</option>
+                {% for area in localities %}
+                <option value="{{ area }}" {% if selected.locality == area %}selected{% endif %}>{{ area }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Sort by Rent
+            <select name="sort">
+                <option value="">Newest</option>
+                <option value="low_to_high" {% if selected.sort == "low_to_high" %}selected{% endif %}>Low to High</option>
+                <option value="high_to_low" {% if selected.sort == "high_to_low" %}selected{% endif %}>High to Low</option>
+            </select>
+        </label>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section>
+    {% if properties %}
+    <div class="property-grid">
+        {% for property in properties %}
+        <article class="card">
+            <h3>{{ property["title"] }}</h3>
+            <p>{{ property["bhk"] }} BHK | {{ property["furnishing_type"] }}</p>
+            <p>₹{{ property["rent"] }} / month</p>
+            <p>{{ property["locality"] }}</p>
+            <a class="btn-link" href="{{ url_for('property_details', property_id=property['id']) }}">View Details</a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">No results found</div>
+    {% endif %}
+</section>
+{% endblock %}

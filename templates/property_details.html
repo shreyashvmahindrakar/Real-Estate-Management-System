@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card">
+    <h1>{{ property_row["title"] }}</h1>
+    <p><strong>Status:</strong> {{ property_row["status"] }}</p>
+    <p><strong>BHK:</strong> {{ property_row["bhk"] }}</p>
+    <p><strong>Furnishing:</strong> {{ property_row["furnishing_type"] }}</p>
+    <p><strong>Rent:</strong> ₹{{ property_row["rent"] }} / month</p>
+    <p><strong>Locality:</strong> {{ property_row["locality"] }}</p>
+    <p><strong>Floor:</strong> {{ property_row["floor_number"] }}</p>
+    <p><strong>Parking:</strong> {{ "Yes" if property_row["parking"] else "No" }}</p>
+    <p><strong>Pet Friendly:</strong> {{ "Yes" if property_row["pet_friendly"] else "No" }}</p>
+    <p><strong>Description:</strong> {{ property_row["description"] or "N/A" }}</p>
+
+    <hr />
+    <h3>Contact Owner/Admin</h3>
+    <form method="POST" action="{{ url_for('contact') }}" class="grid-form">
+        <input type="hidden" name="property_id" value="{{ property_row['id'] }}" />
+        <label>
+            Your Name
+            <input type="text" name="name" required />
+        </label>
+        <label>
+            Phone
+            <input type="text" name="phone" required />
+        </label>
+        <label>
+            Message
+            <textarea name="message" rows="4" required>I am interested in this property.</textarea>
+        </label>
+        <button type="submit">Send Enquiry</button>
+    </form>
+</article>
+{% endblock %}

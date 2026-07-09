@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111827;
+  color: #fff;
+  padding: 12px 18px;
+}
+.topbar a { color: #fff; margin-right: 12px; text-decoration: none; }
+.brand { font-weight: 700; }
+.container { padding: 20px; max-width: 1100px; margin: 0 auto; }
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.narrow { max-width: 420px; margin: 20px auto; }
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+input, select, textarea, button {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.thumb { height: 140px; overflow: hidden; border-radius: 8px; background: #e5e7eb; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder { display: grid; place-items: center; height: 100%; color: #6b7280; }
+.btn-link { color: #2563eb; text-decoration: none; margin-right: 8px; }
+.danger-link { color: #ef4444; }
+.inline-form { display: inline; }
+.danger { background: #dc2626; }
+.danger:hover { background: #b91c1c; }
+.alerts { max-width: 1100px; margin: 12px auto; }
+.alert { padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; }
+.alert.success { background: #dcfce7; color: #166534; }
+.alert.error { background: #fee2e2; color: #991b1b; }
+.detail-image { width: 100%; max-width: 560px; border-radius: 8px; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.checkline { flex-direction: row; align-items: center; gap: 8px; }
+.muted { color: #6b7280; }

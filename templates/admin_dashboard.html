@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="row-between">
+        <h1>Admin Dashboard</h1>
+        <div>
+            <a class="btn-link" href="{{ url_for('add_property') }}">+ Add Property</a>
+            <form method="POST" action="{{ url_for('admin_reload_data') }}" class="inline-form">
+                <button type="submit">Reload XLSX Data</button>
+            </form>
+            <a class="btn-link danger-link" href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </div>
+    <p>Total: {{ stats.total }} | Available: {{ stats.available }} | Rented: {{ stats.rented }}</p>
+</section>
+
+<section class="card">
+    <form method="GET" class="grid-form">
+        <label>
+            Search
+            <input type="text" name="q" value="{{ selected.q }}" placeholder="Title, locality, description" />
+        </label>
+        <label>
+            Status
+            <select name="status">
+                <option value="">All</option>
+                <option value="Available" {% if selected.status == "Available" %}selected{% endif %}>Available</option>
+                <option value="Rented" {% if selected.status == "Rented" %}selected{% endif %}>Rented</option>
+            </select>
+        </label>
+        <label>
+            BHK
+            <select name="bhk">
+                <option value="">All</option>
+                {% for value in [1,2,3,4] %}
+                <option value="{{ value }}" {% if selected.bhk == value|string %}selected{% endif %}>{{ value }} BHK</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Locality
+            <select name="locality">
+                <option value="">All</option>
+                {% for area in localities %}
+                <option value="{{ area }}" {% if selected.locality == area %}selected{% endif %}>{{ area }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Sort
+            <select name="sort">
+                <option value="">Newest</option>
+                <option value="rent_low" {% if selected.sort == "rent_low" %}selected{% endif %}>Rent Low to High</option>
+                <option value="rent_high" {% if selected.sort == "rent_high" %}selected{% endif %}>Rent High to Low</option>
+            </select>
+        </label>
+        <button type="submit">Apply</button>
+    </form>
+</section>
+
+<section class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>BHK</th>
+                <th>Rent</th>
+                <th>Locality</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for property in properties %}
+            <tr>
+                <td>{{ property["title"] }}</td>
+                <td>{{ property["bhk"] }}</td>
+                <td>₹{{ property["rent"] }}</td>
+                <td>{{ property["locality"] }}</td>
+                <td>{{ property["status"] }}</td>
+                <td>
+                    <a class="btn-link" href="{{ url_for('edit_property', property_id=property['id']) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('toggle_property_status', property_id=property['id']) }}" class="inline-form">
+                        <button type="submit">{{ "Mark Available" if property["status"] == "Rented" else "Mark Rented" }}</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('delete_property', property_id=property['id']) }}" class="inline-form" onsubmit="return confirm('Delete this property?')">
+                        <button type="submit" class="danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No properties found for selected filters.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

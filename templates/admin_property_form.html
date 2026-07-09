@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>{{ "Edit Property" if property_row else "Add Property" }}</h1>
+    <form method="POST" class="grid-form">
+        <label>
+            Title
+            <input type="text" name="title" value="{{ property_row['title'] if property_row else '' }}" required />
+        </label>
+        <label>
+            BHK
+            <select name="bhk" required>
+                {% for value in [1,2,3,4] %}
+                <option value="{{ value }}" {% if property_row and property_row["bhk"] == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Furnishing
+            <select name="furnishing_type" required>
+                {% for value in ["Furnished", "Semi-Furnished", "Unfurnished"] %}
+                <option value="{{ value }}" {% if property_row and property_row["furnishing_type"] == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Rent
+            <input type="number" name="rent" value="{{ property_row['rent'] if property_row else '' }}" min="0" required />
+        </label>
+        <label>
+            Locality
+            <input type="text" name="locality" value="{{ property_row['locality'] if property_row else '' }}" required />
+        </label>
+        <label>
+            Floor Number
+            <input type="number" name="floor_number" value="{{ property_row['floor_number'] if property_row else 0 }}" />
+        </label>
+        <label>
+            Status
+            <select name="status">
+                {% for value in ["Available", "Rented"] %}
+                <option value="{{ value }}" {% if property_row and property_row["status"] == value %}selected{% endif %}>{{ value }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>
+            Description
+            <textarea name="description" rows="4">{{ property_row['description'] if property_row else '' }}</textarea>
+        </label>
+        <label class="checkline">
+            <input type="checkbox" name="parking" {% if property_row and property_row["parking"] %}checked{% endif %} />
+            Parking Available
+        </label>
+        <label class="checkline">
+            <input type="checkbox" name="pet_friendly" {% if property_row and property_row["pet_friendly"] %}checked{% endif %} />
+            Pet Friendly
+        </label>
+        <button type="submit">Save</button>
+    </form>
+</section>
+{% endblock %}
